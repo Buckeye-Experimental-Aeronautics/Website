@@ -49,7 +49,7 @@
       all.slice(half.length).forEach(function(el){el.style.display='none';});
     }else{
       row.classList.remove('is-static');
-      startAt('Anduril');
+      startAt('Parallax');
     }
   }
   /* Start the loop with the named logo centered in the row: a negative
