@@ -49,7 +49,20 @@
       all.slice(half.length).forEach(function(el){el.style.display='none';});
     }else{
       row.classList.remove('is-static');
+      startAt('Anduril');
     }
+  }
+  /* Start the loop with the named logo centered in the row: a negative
+     animation-delay jumps the scroll ahead to the point where it sits mid-row.
+     offsetLeft ignores the running transform, so it is the logo's resting x. */
+  function startAt(alt){
+    var logo=track.querySelector('img[alt="'+alt+'"]');
+    var period=track.scrollWidth/2; // the keyframes travel -50% of the track per loop
+    if(!logo||!period)return;
+    var shift=logo.offsetLeft+logo.offsetWidth/2-row.clientWidth/2;
+    shift=((shift%period)+period)%period;
+    var dur=parseFloat(getComputedStyle(track).animationDuration)||44;
+    track.style.animationDelay=(-dur*shift/period)+'s';
   }
   window.addEventListener('resize',check);
   window.addEventListener('load',check);
