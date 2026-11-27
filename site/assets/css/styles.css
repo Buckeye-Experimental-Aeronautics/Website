@@ -94,6 +94,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.03em;
 /* identical duplicated sets make -50% an exact whole number of sets: seamless loop */
 .sponsor-row:hover .sponsor-track{animation-play-state:paused;}
 .sponsor-track img{width:auto;flex:none;}
+/* every sponsor logo renders as solid black, whatever its source colors */
+.sponsor-track img,.sw-cell img,.sponsor-wall img{filter:brightness(0);}
 /* too few logos to need scrolling: site.js measures this and adds .is-static,
    hiding the duplicate copy and centering the one real set instead of
    looping a single logo pointlessly */
@@ -387,7 +389,8 @@ section.block.cream p.lede{color:#4a463f;}
 .ach span{color:var(--gray);font-size:16px;line-height:1.5;}
 .sw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:40px;border-top:1px solid #cbbfa6;border-left:1px solid #cbbfa6;}
 .sw-cell{height:170px;display:flex;align-items:center;justify-content:center;padding:24px;border-right:1px solid #cbbfa6;border-bottom:1px solid #cbbfa6;}
-.sw-cell img{width:auto;max-width:100%;}
+.sw-cell a{display:flex;justify-content:center;max-width:100%;}
+.sw-cell img{width:auto;max-width:100%;object-fit:contain;} /* contain: narrow cells shrink a wide logo instead of squishing it */
 .sponsor-wall{display:flex;flex-wrap:wrap;align-items:center;gap:40px 72px;margin-top:40px;}
 .sponsor-wall img{width:auto;}
 .contact-row{display:flex;flex-wrap:wrap;gap:32px 72px;margin-top:36px;}
